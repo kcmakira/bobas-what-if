@@ -77,14 +77,9 @@
   @keyframes tremble { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-2px) rotate(-1deg); } 75% { transform: translateX(2px) rotate(1deg); } }
   .monsterwrap { width: 250px; height: 250px; position: relative; transition: transform .5s ease; transform-origin: 50% 100%; }
   .monsterwrap svg { width: 100%; height: 100%; display: block; }
-  .monsterwrap img.monsterimg { width: 100%; height: 100%; object-fit: contain; display: none; }
-  .monsterwrap.show-monster img.monsterimg { display: block; }
-  .monsterwrap.show-monster svg { display: none; }
+  .monsterwrap img.monsterimg { width: 100%; height: 100%; object-fit: contain; display: block; }
   .monsterwrap .bow { position: absolute; top: 2px; left: 50%; margin-left: -26px; font-size: 52px; display: none; }
   .monsterwrap.silly .bow { display: block; }
-  .monsterwrap .mouth-smile { display: none; }
-  .monsterwrap.silly .mouth-worry { display: none; }
-  .monsterwrap.silly .mouth-smile { display: block; }
   .monsterwrap.bossed { animation: shrinkjoy .6s ease; }
   @keyframes shrinkjoy { 0% { transform: scale(1); } 60% { transform: scale(.9) rotate(-4deg); } 100% { transform: scale(1); } }
   .drawcount { text-align: center; font-size: 25px; font-weight: 700; color: #1E3A5F; margin-top: 6px; min-height: 32px; position: relative; z-index: 1; }
@@ -132,7 +127,7 @@
   .card h1 small { display: block; font-size: 24px; font-weight: 600; color: #4A6A92; margin-top: 6px; }
   .card p { font-size: 25px; color: #2B3A55; line-height: 1.4; margin-top: 14px; }
   .boba-big { width: 300px; max-height: 380px; object-fit: contain; margin-top: 10px; filter: drop-shadow(0 10px 18px rgba(30,58,95,.2)); }
-  .boba-mini { width: 170px; max-height: 220px; object-fit: contain; margin-top: 8px; }
+  .boba-mini { width: 190px; max-height: 260px; object-fit: contain; margin-top: 8px; }
   .boba-end { width: 240px; max-height: 300px; object-fit: contain; margin-top: 8px; }
   .bigbtn { font-size: 30px; font-weight: 700; color: #fff; background: #1E3A5F;
     border: 4px solid #fff; border-radius: 999px; padding: 14px 40px; cursor: pointer; margin-top: 18px;
@@ -206,14 +201,6 @@
       <div class="monsterwrap" id="monsterWrap">
         <span class="bow">🎀</span>
         <img class="monsterimg" id="monsterImg" data-monster="front" alt="The monster under the bed">
-        <svg id="worrySvg" viewBox="0 0 200 200" aria-label="worry">
-          <path d="M100,18 C138,10 176,34 182,72 C188,110 176,148 146,168 C120,184 76,184 50,166 C24,148 10,114 16,78 C22,44 62,26 100,18 Z" fill="#5B4B8A"/>
-          <path d="M100,18 C138,10 176,34 182,72 C188,110 176,148 146,168 C120,184 76,184 50,166 C24,148 10,114 16,78 C22,44 62,26 100,18 Z" fill="none" stroke="#3E3363" stroke-width="4" stroke-linejoin="round"/>
-          <circle cx="74" cy="88" r="15" fill="#fff"/><circle cx="126" cy="88" r="15" fill="#fff"/>
-          <circle cx="77" cy="90" r="6" fill="#2B3A55"/><circle cx="123" cy="90" r="6" fill="#2B3A55"/>
-          <path class="mouth-worry" d="M72,128 Q85,140 98,128 Q111,116 124,128" fill="none" stroke="#2B3A55" stroke-width="5" stroke-linecap="round"/>
-          <path class="mouth-smile" d="M76,124 Q100,148 124,124" fill="none" stroke="#2B3A55" stroke-width="5" stroke-linecap="round"/>
-        </svg>
       </div>
     </div>
     <div class="drawcount" id="drawCount"></div>
@@ -622,9 +609,6 @@ function startRound() {
   var stage = document.getElementById("stage");
   stage.className = "stage t" + (round + 1);
   setBoba("scared");
-  /* Round 1's worry IS the monster under the bed: show the real monster
-     cut from the What-If sheet. Rounds 2-3 keep the code-drawn worry blob. */
-  document.getElementById("monsterWrap").classList.toggle("show-monster", round === 0);
   setMonster(1, false);
   document.getElementById("monsterWrap").classList.remove("bossed");
   document.getElementById("choices").className = "choices";
